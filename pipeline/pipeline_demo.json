@@ -7,7 +7,7 @@
 				"type": "WebActivity",
 				"dependsOn": [
 					{
-						"activity": "body",
+						"activity": "logicbody",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -28,9 +28,53 @@
 					},
 					"url": "https://prod-10.southindia.logic.azure.com:443/workflows/dfacecf8da1a437f9166df3e791dfd9a/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=R25vXA9oC9N564AridJg4K9zxe0fOSUTNpJH5BeQZ3o",
 					"body": {
+						"value": "@variables('logicbody')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "logicbody",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "sub",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "logicbody",
+					"value": {
 						"value": "{\"email_receiver\":\"@{pipeline().parameters.email_receiver}\",\n\"subject\":\"Greetings\",\n\"body\":\"@{variables('body')}\"}",
 						"type": "Expression"
 					}
+				}
+			},
+			{
+				"name": "sub",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email_sub",
+					"value": "{\"subject\": \"Greetings\""
 				}
 			},
 			{
@@ -45,7 +89,7 @@
 				"typeProperties": {
 					"variableName": "body",
 					"value": {
-						"value": "Hello! @{pipeline().parameters.name} I don't want to talk to you.",
+						"value": "Hello! @{pipeline().parameters.name}. I don't want to talk to you.",
 						"type": "Expression"
 					}
 				}
@@ -61,6 +105,12 @@
 		},
 		"variables": {
 			"body": {
+				"type": "String"
+			},
+			"email_sub": {
+				"type": "String"
+			},
+			"logicbody": {
 				"type": "String"
 			}
 		},
