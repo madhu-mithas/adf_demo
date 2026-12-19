@@ -5,6 +5,9 @@
 		"factoryName": {
 			"value": "demo-adf-madhu"
 		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://demo-keyvault.vault.azure.net/"
+		},
 		"LS_ADLS_properties_typeProperties_url": {
 			"value": "https://demoadlsmadhu.dfs.core.windows.net/"
 		},
@@ -19,9 +22,6 @@
 		},
 		"trigger1_properties_typeProperties_scope": {
 			"value": "/subscriptions/2b24305c-6348-4ec1-b67b-bb93153e2d4b/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/demoadlsmadhu"
-		},
-		"AzureKeyVault1_properties_typeProperties_baseUrl": {
-			"value": "https://demo-keyvault.vault.azure.net/"
 		},
 		"containerUri": {
 			"value": ""

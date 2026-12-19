@@ -7,6 +7,10 @@
 			"metadata": "Data Factory name",
 			"defaultValue": "demo-adf-madhu"
 		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://demo-keyvault.vault.azure.net/"
+		},
 		"LS_ADLS_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://demoadlsmadhu.dfs.core.windows.net/"
@@ -26,10 +30,6 @@
 		"trigger1_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/2b24305c-6348-4ec1-b67b-bb93153e2d4b/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/demoadlsmadhu"
-		},
-		"AzureKeyVault1_properties_typeProperties_baseUrl": {
-			"type": "string",
-			"defaultValue": "https://demo-keyvault.vault.azure.net/"
 		}
 	},
 	"variables": {
@@ -409,6 +409,131 @@
 				"[concat(variables('factoryId'), '/datasets/DS_ADLS_CSV_DEMO')]",
 				"[concat(variables('factoryId'), '/linkedServices/LS_SQL_SERVER')]"
 			]
+		},
+		{
+			"name": "[concat(parameters('factoryName'), '/pipeline_demo')]",
+			"type": "Microsoft.DataFactory/factories/pipelines",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"activities": [
+					{
+						"name": "Web1",
+						"type": "WebActivity",
+						"dependsOn": [
+							{
+								"activity": "logicbody",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"timeout": "0.12:00:00",
+							"retry": 0,
+							"retryIntervalInSeconds": 30,
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"method": "POST",
+							"headers": {
+								"Content-Type": "application/json"
+							},
+							"url": "https://prod-10.southindia.logic.azure.com:443/workflows/dfacecf8da1a437f9166df3e791dfd9a/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=R25vXA9oC9N564AridJg4K9zxe0fOSUTNpJH5BeQZ3o",
+							"body": {
+								"value": "@variables('logicbody')",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "logicbody",
+						"type": "SetVariable",
+						"dependsOn": [
+							{
+								"activity": "sub",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							},
+							{
+								"activity": "body",
+								"dependencyConditions": [
+									"Succeeded"
+								]
+							}
+						],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "logicbody",
+							"value": {
+								"value": "{\"email_receiver\":\"@{pipeline().parameters.email_receiver}\",\n\"subject\":\"Greetings\",\n\"body\":\"@{variables('body')}\"}",
+								"type": "Expression"
+							}
+						}
+					},
+					{
+						"name": "sub",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "email_sub",
+							"value": "\"Greetings\""
+						}
+					},
+					{
+						"name": "body",
+						"type": "SetVariable",
+						"dependsOn": [],
+						"policy": {
+							"secureOutput": false,
+							"secureInput": false
+						},
+						"userProperties": [],
+						"typeProperties": {
+							"variableName": "body",
+							"value": {
+								"value": "Hello! @{pipeline().parameters.name}. I don't want to talk to you.",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"policy": {
+					"elapsedTimeMetric": {}
+				},
+				"parameters": {
+					"email_receiver": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					}
+				},
+				"variables": {
+					"body": {
+						"type": "String"
+					},
+					"email_sub": {
+						"type": "String"
+					},
+					"logicbody": {
+						"type": "String"
+					}
+				},
+				"annotations": []
+			},
+			"dependsOn": []
 		},
 		{
 			"name": "[concat(parameters('factoryName'), '/pipeline_email')]",
@@ -1410,6 +1535,19 @@
 			]
 		},
 		{
+			"name": "[concat(parameters('factoryName'), '/AzureKeyVault1')]",
+			"type": "Microsoft.DataFactory/factories/linkedServices",
+			"apiVersion": "2018-06-01",
+			"properties": {
+				"annotations": [],
+				"type": "AzureKeyVault",
+				"typeProperties": {
+					"baseUrl": "[parameters('AzureKeyVault1_properties_typeProperties_baseUrl')]"
+				}
+			},
+			"dependsOn": []
+		},
+		{
 			"name": "[concat(parameters('factoryName'), '/LS_ADLS')]",
 			"type": "Microsoft.DataFactory/factories/linkedServices",
 			"apiVersion": "2018-06-01",
@@ -1480,19 +1618,6 @@
 			"dependsOn": [
 				"[concat(variables('factoryId'), '/pipelines/pipeline_event trigger')]"
 			]
-		},
-		{
-			"name": "[concat(parameters('factoryName'), '/AzureKeyVault1')]",
-			"type": "Microsoft.DataFactory/factories/linkedServices",
-			"apiVersion": "2018-06-01",
-			"properties": {
-				"annotations": [],
-				"type": "AzureKeyVault",
-				"typeProperties": {
-					"baseUrl": "[parameters('AzureKeyVault1_properties_typeProperties_baseUrl')]"
-				}
-			},
-			"dependsOn": []
 		}
 	]
 }
