@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "demo-adf-madhu"
+		},
+		"LS_SQL_SERVER_password": {
+			"value": ""
+		},
+		"LS_ADLS_properties_typeProperties_url": {
+			"value": "https://demoadlsmadhu.dfs.core.windows.net/"
+		},
+		"LS_SQL_SERVER_properties_typeProperties_server": {
+			"value": "demo-madhu.database.windows.net"
+		},
+		"LS_SQL_SERVER_properties_typeProperties_database": {
+			"value": "demo_sq_db"
+		},
+		"LS_SQL_SERVER_properties_typeProperties_userName": {
+			"value": "madhumitha"
+		},
+		"trigger1_properties_typeProperties_scope": {
+			"value": "/subscriptions/2b24305c-6348-4ec1-b67b-bb93153e2d4b/resourceGroups/test/providers/Microsoft.Storage/storageAccounts/demoadlsmadhu"
+		}
+	}
+}
