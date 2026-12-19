@@ -45,7 +45,7 @@
 				"typeProperties": {
 					"variableName": "body",
 					"value": {
-						"value": "Hello! @{pipeline().parameters.name}",
+						"value": "Hello! @{pipeline().parameters.name} I don't want to talk to you.",
 						"type": "Expression"
 					}
 				}
