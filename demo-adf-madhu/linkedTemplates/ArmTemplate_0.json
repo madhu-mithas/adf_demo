@@ -557,6 +557,7 @@
 				"activities": [
 					{
 						"name": "Read_customer_table",
+						"description": "read a tab;e from customer",
 						"type": "Lookup",
 						"dependsOn": [],
 						"policy": {
