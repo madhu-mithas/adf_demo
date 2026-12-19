@@ -5,7 +5,14 @@
 			{
 				"name": "Web1",
 				"type": "WebActivity",
-				"dependsOn": [],
+				"dependsOn": [
+					{
+						"activity": "body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
 				"policy": {
 					"timeout": "0.12:00:00",
 					"retry": 0,
@@ -19,10 +26,44 @@
 					"headers": {
 						"Content-Type": "application/json"
 					},
-					"url": "https://prod-10.southindia.logic.azure.com:443/workflows/dfacecf8da1a437f9166df3e791dfd9a/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=R25vXA9oC9N564AridJg4K9zxe0fOSUTNpJH5BeQZ3o"
+					"url": "https://prod-10.southindia.logic.azure.com:443/workflows/dfacecf8da1a437f9166df3e791dfd9a/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=R25vXA9oC9N564AridJg4K9zxe0fOSUTNpJH5BeQZ3o",
+					"body": {
+						"value": "{\"email_receiver\":\"@{pipeline().parameters.email_receiver}\",\n\"subject\":\"Greetings\",\n\"body\":\"@{variables('body')}\"}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "body",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "body",
+					"value": {
+						"value": "Hello! @{pipeline().parameters.name}",
+						"type": "Expression"
+					}
 				}
 			}
 		],
+		"parameters": {
+			"email_receiver": {
+				"type": "string"
+			},
+			"name": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"body": {
+				"type": "String"
+			}
+		},
 		"annotations": []
 	}
 }
