@@ -1,0 +1,22 @@
+{
+	"name": "demo-adf-madhu",
+	"properties": {
+		"globalParameters": {
+			"email_recepient": {
+				"type": "string",
+				"value": "senguttuvanmadhumitha@gmail.com"
+			}
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "d6120eab-3170-4f7c-bf83-2e091a7f278f",
+		"tenantId": "2733564e-667c-454b-ad1a-1429fa0d9051"
+	}
+}
